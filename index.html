@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE AWAB REALM: DESTINY MATRIX</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Global Particle Engine Canvas -->
+    <canvas id="worldCanvas"></canvas>
+    <div id="cursorTrail"></div>
+
+    <!-- Audio System Dashboard -->
+    <div class="audio-dashboard" id="audioDashboard">
+        <div class="music-visualizer" id="visualizer">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="audio-controls">
+            <button class="audio-btn" id="toggleMute" title="Toggle Sound">🔊</button>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+            <span class="track-name" id="trackName">Synthwave Odyssey</span>
+        </div>
+    </div>
+
+    <!-- Global Ticker / Fake News Network -->
+    <div class="news-ticker-container">
+        <div class="ticker-title">ALERT</div>
+        <div class="ticker-wrapper">
+            <div class="ticker-content" id="newsTicker">
+                BREAKING NEWS: Scientists confirm following AWAB increases your baseline coolness by 999%... GLOBAL ALERT: User still hesitating to join funwithawab_... NASA reports unusual levels of temporal distortion stemming from AWAB's absolute internet power...
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Notification Overlay -->
+    <div class="achievement-toast-container" id="achievementContainer"></div>
+
+    <!-- Live Character Avatar Frame -->
+    <div class="character-companion" id="companionBox">
+        <div class="speech-bubble" id="speechBubble">Welcome! I am the Meme Wizard. AWAB commanded me to guide you to supreme illumination!</div>
+        <div class="avatar-graphic" id="avatarGraphic">🧙‍♂️</div>
+        <div class="avatar-name" id="avatarName">Meme Wizard</div>
+    </div>
+
+    <!-- Boss Battle Arena Overlay -->
+    <div class="boss-arena" id="bossArena">
+        <div class="boss-hp-bar"><div class="boss-hp-fill" id="bossHpFill"></div></div>
+        <div class="boss-title" id="bossTitle">THE SCROLL KING</div>
+        <div class="boss-dialogue" id="bossDialogue">"You think you can just bypass AWAB's greatness without a challenge?!"</div>
+        <button class="boss-action-btn" id="bossActionBtn">ATTACK WITH CLICKS!</button>
+    </div>
+
+    <!-- MAIN INTERACTIVE JOURNEY -->
+    <main id="viewport">
+
+        <!-- INTRO CINEMATIC SECTION -->
+        <section class="screen active" id="introScreen">
+            <div class="glass-panel text-center layer-3d">
+                <h1 class="glitch-text" data-text="WELCOME TRAVELER">WELCOME TRAVELER...</h1>
+                <p class="subtitle dynamic-fade">You are about to discover the legendary digital nexus of AWAB.</p>
+                <div class="intro-sequence-box" id="introSequence"></div>
+                <button class="cta-btn pulse-glow" id="startJourneyBtn">SURVIVE THE JOURNEY</button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 1: THE DISCOVERY -->
+        <section class="screen" id="chap1">
+            <div class="glass-panel layer-3d">
+                <span class="chapter-badge">Chapter 1</span>
+                <h2>The Discovery</h2>
+                <p>You have stumbled into an unmapped sector of cyberspace controlled entirely by AWAB. The energy signature points somewhere magnificent.</p>
+                
+                <!-- Game 1 Frame -->
+                <div class="game-container" id="game1Container">
+                    <div class="game-header">MINI-GAME: Catch 5 Floating Hearts</div>
+                    <div class="game-canvas-area" id="heartGameArea"></div>
+                    <div class="game-status" id="heartGameStatus">Hearts Collected: 0/5</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2: THE MYSTERY -->
+        <section class="screen" id="chap2">
+            <div class="glass-panel layer-3d">
+                <span class="chapter-badge">Chapter 2</span>
+                <h2>The Mystery</h2>
+                <p>The matrix is distorting. Reality scales down. One specific camera logo holds the key to stabilizing AWAB's timeline.</p>
+                
+                <!-- Game 2 Frame -->
+                <div class="game-container">
+                    <div class="game-header">MINI-GAME: Find the Hidden Instagram Logo</div>
+                    <div class="game-canvas-area" id="hiddenLogoArea" style="position:relative; overflow:hidden; min-height:200px;">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3: THE CHALLENGE -->
+        <section class="screen" id="chap3">
+            <div class="glass-panel layer-3d">
+                <span class="chapter-badge">Chapter 3</span>
+                <h2>The Challenge</h2>
+                <p>A web of deception has been generated. Fake creators want your attention. Trust your instincts and stay loyal to AWAB.</p>
+                
+                <!-- Game 3 Frame -->
+                <div class="game-container">
+                    <div class="game-header">MINI-GAME: Avoid Fake Follow Buttons</div>
+                    <div class="game-canvas-area flex-game" id="fakeButtonArea">
+                        <!-- Instantiated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 4: THE TEMPTATION -->
+        <section class="screen" id="chap4">
+            <div class="glass-panel layer-3d">
+                <span class="chapter-badge">Chapter 4</span>
+                <h2>The Temptation</h2>
+                <p>Test your chronological limits. True power in the funwithawab_ dimension requires blistering operational acceleration.</p>
+                
+                <!-- Game 4 Frame -->
+                <div class="game-container">
+                    <div class="game-header">MINI-GAME: Reaction Speed Matrix</div>
+                    <div class="game-canvas-area flex-game" id="reactionArea">
+                        <button class="cta-btn" id="reactionBtn" style="background:var(--neon-blue);">WAIT FOR GREEN...</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 5: THE ULTIMATE CHOICE -->
+        <section class="screen" id="chap5">
+            <div class="glass-panel layer-3d">
+                <span class="chapter-badge">Chapter 5</span>
+                <h2>The Ultimate Choice</h2>
+                <p>Reassemble your fractured digital memory. Balance the scales of the binary code before passing through AWAB's final gateway.</p>
+                
+                <!-- Game 5 Frame -->
+                <div class="game-container">
+                    <div class="game-header">MINI-GAME: Memory Grid Overload</div>
+                    <div class="game-canvas-area grid-game" id="memoryArea">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTRA EXPANSION DEEP ZONES FOR 20+ SECTIONS CAPABILITY VIA PROGRESSION -->
+        <section class="screen" id="proceduralZone">
+            <div class="glass-panel layer-3d text-center" id="proceduralContent">
+                <span class="chapter-badge" id="procBadge">Zone 6</span>
+                <h2 id="procTitle">The Meme Laboratory</h2>
+                <p id="procDesc">Processing algorithmic constructs...</p>
+                <div id="procInteractionSpace"></div>
+                <button class="cta-btn" id="procContinueBtn">ADVANCE TO NEXT ZONE</button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 6: THE FOLLOW CEREMONY -->
+        <section class="screen" id="chap6">
+            <div class="ceremony-wrapper text-center">
+                <h1 class="mega-title" id="ceremonyTitle">THE MOMENT HAS ARRIVED</h1>
+                <h2 class="glowing-subhead" id="ceremonySubhead">JOIN THE AWAB LEGENDS</h2>
+                
+                <div class="portal-container" id="portalContainer">
+                    <div class="portal-ring"></div>
+                    <div class="portal-ring"></div>
+                    <div class="portal-ring"></div>
+                    
+                    <!-- Massive Premium Instagram Button Linked Directly To Your Account -->
+                    <a href="https://www.instagram.com/funwithawab_?igsh=MWl1cGtxMGh0MjBocw%3D%3D&utm_source=qr" target="_blank" class="instagram-mega-button" id="finalFollowBtn">
+                        <span class="insta-icon">📸</span>
+                        <span class="insta-text">FOLLOW NOW</span>
+                    </a>
+                </div>
+                
+                <div class="stat-readout" id="finalStats">
+                    Achievements Unlocked: 0/7 | Dimension Explored: 100%
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Progress Metric HUD -->
+    <div class="hud-container">
+        <div class="hud-element">
+            <span class="hud-label">ZONE:</span>
+            <span class="hud-value" id="hudZone">INTRO</span>
+        </div>
+        <div class="hud-element">
+            <span class="hud-label">SCORE:</span>
+            <span class="hud-value" id="hudScore">0</span>
+        </div>
+        <div class="hud-element">
+            <span class="hud-label">REALM LEVEL:</span>
+            <span class="hud-value" id="hudLevel">1</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
